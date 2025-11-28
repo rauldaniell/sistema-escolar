@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Escolar - Controle de Alunos</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%);
+            color: #000000;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        h1 {
+            text-align: center;
+            color: #000000;
+            background: linear-gradient(135deg, #003366 0%, #0055aa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            animation: slideInFromTop 1s ease-out;
+        }
+
+        @keyframes slideInFromTop {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            background-color: #ffffff;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+
+        @keyframes fadeInUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        th, td {
+            border: 1px solid #000000;
+            padding: 12px;
+            text-align: center;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        th {
+            background: linear-gradient(135deg, #003366 0%, #0055aa 100%);
+            color: #ffffff;
+            font-weight: bold;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr:hover {
+            background-color: #e0e0e0;
+            transform: scale(1.02);
+        }
+
+        form {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #000000;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 2px solid #003366;
+            border-radius: 8px;
+            background-color: #ffffff;
+            color: #000000;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        input:focus {
+            border-color: #0055aa;
+            box-shadow: 0 0 8px rgba(0, 85, 170, 0.5);
+            outline: none;
+        }
+
+        button {
+            background: linear-gradient(135deg, #003366 0%, #0055aa 100%);
+            color: #ffffff;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: transform 0.2s ease, box-shadow 0.3s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 51, 102, 0.4);
+        }
+
+        .status-aprovado {
+            color: #008000;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+        }
+
+        .status-reprovado {
+            color: #ff0000;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        h2 {
+            color: #003366;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+    </style>
+</head>
+<body>
+    <h1>Sistema Escolar - Controle de Alunos</h1>
+
+    <!-- Tabela para exibir alunos -->
+    <h2>Lista de Alunos</h2>
+    <table id="tabela-alunos">
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Nota 1º Trimestre</th>
+                <th>Nota 2º Trimestre</th>
+                <th>Nota 3º Trimestre</th>
+                <th>Frequência (%)</th>
+                <th>Soma Total</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Alunos serão adicionados aqui dinamicamente -->
+        </tbody>
+    </table>
+
+    <!-- Formulário para adicionar novo aluno -->
+    <form id="form-aluno">
+        <h2>Adicionar Novo Aluno</h2>
+        <label for="nome">Nome:</label>
+        <input type="text" id="nome" required>
+
+        <label for="nota1">Nota 1º Trimestre (0,0 a 10,0):</label>
+        <input type="number" id="nota1" min="0" max="10" step="0.1" required>
+
+        <label for="nota2">Nota 2º Trimestre (0,0 a 10,0):</label>
+        <input type="number" id="nota2" min="0" max="10" step="0.1" required>
+
+        <label for="nota3">Nota 3º Trimestre (0,0 a 10,0):</label>
+        <input type="number" id="nota3" min="0" max="10" step="0.1" required>
+
+        <label for="frequencia">Frequência (%):</label>
+        <input type="number" id="frequencia" min="0" max="100" required>
+
+        <button type="submit">Adicionar Aluno</button>
+    </form>
+
+    <script>
+        // Carregar alunos do localStorage ao iniciar
+        let alunos = JSON.parse(localStorage.getItem('alunos')) || [];
+
+        // Função para calcular soma total
+        function calcularSoma(nota1, nota2, nota3) {
+            return (nota1 + nota2 + nota3).toFixed(1);
+        }
+
+        // Função para determinar status (soma >= 18.0 e frequência >= 75%)
+        function determinarStatus(soma, frequencia) {
+            return (parseFloat(soma.replace(',', '.')) >= 18.0 && frequencia >= 70) ? 'Aprovado' : 'Reprovado';
+        }
+
+        // Função para exibir alunos na tabela
+        function exibirAlunos() {
+            const tbody = document.querySelector('#tabela-alunos tbody');
+            tbody.innerHTML = ''; // Limpar tabela
+
+            alunos.forEach((aluno, index) => {
+                const soma = calcularSoma(aluno.nota1, aluno.nota2, aluno.nota3);
+                const status = determinarStatus(soma, aluno.frequencia);
+                const statusClass = status === 'Aprovado' ? 'status-aprovado' : 'status-reprovado';
+
+                const row = document.createElement('tr');
+                row.style.animationDelay = `${index * 0.1}s`; // Animação escalonada para linhas
+                row.innerHTML = `
+                    <td>${aluno.nome}</td>
+                    <td>${aluno.nota1.toString().replace('.', ',')}</td>
+                    <td>${aluno.nota2.toString().replace('.', ',')}</td>
+                    <td>${aluno.nota3.toString().replace('.', ',')}</td>
+                    <td>${aluno.frequencia}%</td>
+                    <td>${soma.replace('.', ',')}</td>
+                    <td class="${statusClass}">${status}</td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // Evento para adicionar novo aluno
+        document.getElementById('form-aluno').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const nome = document.getElementById('nome').value;
+            const nota1 = parseFloat(document.getElementById('nota1').value);
+            const nota2 = parseFloat(document.getElementById('nota2').value);
+            const nota3 = parseFloat(document.getElementById('nota3').value);
+            const frequencia = parseFloat(document.getElementById('frequencia').value);
+
+            // Adicionar aluno à lista
+            alunos.push({ nome, nota1, nota2, nota3, frequencia });
+
+            // Salvar no localStorage
+            localStorage.setItem('alunos', JSON.stringify(alunos));
+
+            // Limpar formulário
+            this.reset();
+
+            // Atualizar tabela
+            exibirAlunos();
+        });
+
+        // Exibir alunos ao carregar a página
+        exibirAlunos();
+    </script>
+</body>
+</html>
